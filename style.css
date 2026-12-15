@@ -1,0 +1,544 @@
+/* =========================================================
+   Writing Lab — one stylesheet for every page
+   ---------------------------------------------------------
+   HOW THE COLORS WORK
+   Each page's <body> has a section class (section-structure,
+   section-sources, section-mla, section-grammar). That class
+   sets --accent and --tint, and everything else uses them.
+   To change a section color, edit it in ONE place below.
+   All accent colors pass WCAG AA (4.5:1+) on white.
+   ========================================================= */
+
+:root {
+  /* Section colors */
+  --structure: #4338CA;      /* indigo */
+  --structure-tint: #EEF0FF;
+  --sources: #0F766E;        /* teal */
+  --sources-tint: #E8F7F4;
+  --mla: #86198F;            /* plum */
+  --mla-tint: #FBEFFC;
+  --grammar: #C2410C;        /* burnt coral */
+  --grammar-tint: #FFF2E9;
+
+  /* Neutrals */
+  --ink: #1F2933;            /* main text */
+  --ink-soft: #4B5563;       /* secondary text (7:1 on white) */
+  --page: #FAF8F5;           /* warm off-white background */
+  --surface: #FFFFFF;        /* cards */
+  --line: #E3DED7;           /* borders */
+  --good: #15803D;           /* "correct" green */
+  --good-tint: #EDF8F0;
+  --bad: #B91C1C;            /* "incorrect" red */
+  --bad-tint: #FDF0F0;
+
+  /* Default accent (home page) */
+  --accent: #1F2933;
+  --tint: #F1EEE9;
+
+  /* Type & shape */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(31, 41, 51, .06), 0 4px 14px rgba(31, 41, 51, .06);
+  --max: 46rem;              /* comfortable reading width */
+}
+
+/* Section color switches */
+.section-structure { --accent: var(--structure); --tint: var(--structure-tint); }
+.section-sources   { --accent: var(--sources);   --tint: var(--sources-tint); }
+.section-mla       { --accent: var(--mla);       --tint: var(--mla-tint); }
+.section-grammar   { --accent: var(--grammar);   --tint: var(--grammar-tint); }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.125rem;          /* 18px */
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--page);
+}
+
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 { line-height: 1.25; margin: 1.6em 0 .5em; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); margin-top: .2em; letter-spacing: -.01em; }
+h2 { font-size: 1.5rem; color: var(--accent); }
+h3 { font-size: 1.2rem; }
+p, ul, ol { margin: 0 0 1em; }
+li { margin-bottom: .35em; }
+strong { font-weight: 700; }
+
+a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: .08em; }
+a:hover { text-decoration-thickness: .14em; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--ink);
+  color: #fff;
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  z-index: 10;
+  font-weight: 700;
+}
+.skip-link:focus { top: 1rem; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Site header ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: .75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem; height: 2rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1rem;
+}
+.section-nav ul {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.section-nav li { margin: 0; }
+.section-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .3rem .8rem;
+  border-radius: 999px;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--c);
+  background: var(--t);
+  border: 2px solid transparent;
+}
+.section-nav a:hover { border-color: var(--c); }
+.section-nav a[aria-current="true"] { background: var(--c); color: #fff; }
+.nav-structure { --c: var(--structure); --t: var(--structure-tint); }
+.nav-sources   { --c: var(--sources);   --t: var(--sources-tint); }
+.nav-mla       { --c: var(--mla);       --t: var(--mla-tint); }
+.nav-grammar   { --c: var(--grammar);   --t: var(--grammar-tint); }
+
+/* ---------- Page layout ---------- */
+main { display: block; }
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.breadcrumb {
+  font-size: .95rem;
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+}
+.breadcrumb a { color: var(--ink-soft); }
+
+/* Colored title band on topic pages */
+.page-hero {
+  background: var(--tint);
+  border-bottom: 4px solid var(--accent);
+}
+.page-hero .wrap { padding-top: .5rem; padding-bottom: 1.5rem; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: 1rem 0 .25rem;
+  font-size: .9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--accent);
+}
+.lead { font-size: 1.2rem; color: var(--ink-soft); margin-bottom: 0; }
+
+/* "On this page" jump links */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+.toc h2 { font-size: 1rem; margin: 0 0 .5rem; color: var(--ink); }
+.toc ul { margin: 0; padding-left: 1.2rem; }
+.toc a { display: inline-block; padding: .15rem 0; }
+
+/* ---------- Content blocks ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  margin: 1rem 0;
+  box-shadow: var(--shadow);
+}
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card h3 { color: var(--accent); }
+
+.grid-2 { display: grid; gap: 1rem; }
+.grid-2 > .card { margin: 0; }
+
+/* Key rule / callouts */
+.callout {
+  border-left: 6px solid var(--accent);
+  background: var(--tint);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.callout > :last-child { margin-bottom: 0; }
+.callout-title { font-weight: 800; display: block; margin-bottom: .25rem; }
+
+/* Formula / pattern box */
+.pattern {
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-align: center;
+  background: var(--surface);
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+/* Examples: text label + color + icon (never color alone) */
+.example {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: .85rem 1.1rem;
+  margin: .75rem 0;
+}
+.example > :last-child { margin-bottom: 0; }
+.example-label {
+  display: inline-block;
+  font-size: .85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-soft);
+  margin-bottom: .25rem;
+}
+.example.good { border-left: 6px solid var(--good); background: var(--good-tint); }
+.example.good .example-label { color: var(--good); }
+.example.bad  { border-left: 6px solid var(--bad); background: var(--bad-tint); }
+.example.bad .example-label { color: var(--bad); }
+.example.good .example-label::before { content: "✓ "; }
+.example.bad  .example-label::before { content: "✗ "; }
+.example .note { font-size: 1rem; color: var(--ink-soft); }
+
+/* Sample essay text uses a book-like serif */
+.sample {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.75;
+}
+
+/* Labeled parts inside sample paragraphs */
+.part-tag {
+  display: inline-block;
+  font-family: var(--font);
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 6px;
+  padding: .05rem .4rem;
+  margin-right: .3rem;
+  vertical-align: .12em;
+  line-height: 1.5;
+}
+
+/* Bridge-transition highlights: each type has its own
+   underline style AND a text label (not color alone) */
+.hl { padding: 0 .1rem; border-radius: 3px; }
+.hl .hl-tag {
+  font-family: var(--font);
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin-left: .2rem;
+  padding: 0 .3rem;
+  border-radius: 4px;
+  color: #fff;
+  vertical-align: .15em;
+  white-space: nowrap;
+}
+.hl-phrase { text-decoration: underline solid 3px #B91C1C; text-underline-offset: .25em; }
+.hl-phrase .hl-tag { background: #B91C1C; }
+.hl-idea   { text-decoration: underline dashed 3px #1D4ED8; text-underline-offset: .25em; }
+.hl-idea .hl-tag { background: #1D4ED8; }
+.hl-word   { text-decoration: underline double 3px #7E22CE; text-underline-offset: .25em; }
+.hl-word .hl-tag { background: #7E22CE; }
+.hl-sign   { background: #FEF3C7; box-shadow: inset 0 -3px 0 #A16207; }
+.hl-sign .hl-tag { background: #8A5300; }
+
+/* Works Cited entries: hanging indent */
+.cite {
+  padding-left: 2.5rem;
+  text-indent: -2.5rem;
+  margin: 0 0 .9rem;
+  overflow-wrap: anywhere;   /* long URLs wrap instead of overflowing */
+}
+
+/* Mock paper (MLA examples) */
+.paper {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.25rem 1.5rem;
+  margin: 1rem 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.05rem;
+  line-height: 2;              /* double spacing */
+  color: #111;
+}
+.paper .running-head { text-align: right; margin: 0; }
+.paper .paper-title { text-align: center; margin: 0; font-weight: 400; font-size: inherit; color: inherit; }
+.paper p { margin: 0; }
+.paper .indent { text-indent: 2rem; }
+
+/* Poetry block quote */
+.block-quote {
+  margin: .25rem 0 .25rem 2rem;
+  padding: 0;
+}
+.block-quote span { display: block; }
+
+/* Element template list (citations) */
+.template {
+  counter-reset: none;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem 1rem 2.75rem;
+  font-weight: 600;
+}
+.template li { margin: .15rem 0; }
+
+/* Tables: scroll sideways on small screens instead of breaking layout */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+th, td { text-align: left; vertical-align: top; padding: .7rem .85rem; border-bottom: 1px solid var(--line); }
+th { background: var(--tint); color: var(--ink); font-weight: 800; }
+tr:last-child td { border-bottom: 0; }
+
+/* Word lists shown in columns */
+.word-list { columns: 2 10rem; column-gap: 1.5rem; padding-left: 1.2rem; }
+.word-list li { break-inside: avoid; }
+
+/* Checklist */
+.checklist { list-style: none; padding-left: 0; }
+.checklist li { padding-left: 2rem; position: relative; }
+.checklist li::before {
+  content: "☐";
+  position: absolute; left: 0; top: -.05rem;
+  font-size: 1.3rem; color: var(--accent);
+}
+
+.credit { font-size: .95rem; color: var(--ink-soft); font-style: italic; }
+.small { font-size: .95rem; color: var(--ink-soft); }
+
+/* ---------- Related pages + previous/next ---------- */
+.related {
+  margin-top: 2.5rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+.related h2 { margin-top: 0; font-size: 1.15rem; }
+.related ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+.related a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+.pager {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+.pager a {
+  display: block;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 44px;
+}
+.pager a:hover { border-color: var(--accent); }
+.pager .dir { display: block; font-size: .85rem; color: var(--ink-soft); font-weight: 700; }
+.pager .ttl { font-weight: 700; color: var(--accent); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: .95rem;
+  color: var(--ink-soft);
+}
+.site-footer .inner { max-width: 64rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+.site-footer a { color: var(--ink); }
+
+/* ---------- Home page ---------- */
+.home-hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.home-hero .wrap { padding-top: 1.5rem; padding-bottom: 1.75rem; max-width: 64rem; }
+.home-hero p { color: var(--ink-soft); font-size: 1.15rem; max-width: 40rem; }
+
+.search-box label { display: block; font-weight: 800; margin-bottom: .35rem; }
+.search-box input {
+  width: 100%;
+  max-width: 36rem;
+  font: inherit;
+  padding: .8rem 1rem;
+  min-height: 52px;
+  border: 2px solid #8A8178;     /* 3:1+ against white for form borders */
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+.search-box input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.search-hint { font-size: .95rem; color: var(--ink-soft); margin: .4rem 0 0; }
+#search-status { font-weight: 700; margin: .75rem 0 0; min-height: 1.5em; }
+
+.home-main { max-width: 64rem; margin: 0 auto; padding: 0 1rem 3rem; }
+
+.home-section { margin-top: 2rem; }
+.home-section-head {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: .4rem;
+}
+.home-section-head h2 { margin: 0; color: var(--accent); }
+.section-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem; height: 2.4rem;
+  border-radius: 10px;
+  background: var(--tint);
+  font-size: 1.3rem;
+}
+.section-blurb { color: var(--ink-soft); margin: .5rem 0 0; }
+
+.topic-grid {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: .75rem;
+}
+.topic-grid li { margin: 0; }
+.topic-card {
+  display: block;
+  height: 100%;
+  padding: .95rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, border-color .15s ease;
+}
+.topic-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.topic-card .t { display: block; font-weight: 800; color: var(--accent); font-size: 1.08rem; }
+.topic-card .d { display: block; font-size: .98rem; color: var(--ink-soft); line-height: 1.45; margin-top: .2rem; }
+.new-badge {
+  font-size: .7rem; font-weight: 800; letter-spacing: .05em;
+  background: var(--accent); color: #fff;
+  border-radius: 4px; padding: .05rem .35rem; margin-left: .35rem;
+  vertical-align: .15em;
+}
+[hidden] { display: none !important; }
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 40rem) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .pager { grid-template-columns: 1fr 1fr; }
+  .pager .next { text-align: right; grid-column: 2; }
+  .topic-grid { grid-template-columns: repeat(2, 1fr); }
+  .paper { padding: 2rem 2.5rem 2.5rem; }
+}
+@media (min-width: 60rem) {
+  .topic-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Print: looks like a clean handout ---------- */
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  .site-header, .skip-link, .pager, .related, .toc, .site-footer, .breadcrumb { display: none !important; }
+  .page-hero { background: none; border-bottom: 2px solid #000; }
+  .card, .example, .callout, .table-wrap, .paper { box-shadow: none; break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  h2 { color: #000; }
+}
+.paper .cite { margin: 0; }
